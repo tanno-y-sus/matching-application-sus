@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../api/openjung_client.dart';
 import '../models/personality.dart';
 import '../scoring/local_scorer.dart';
 import '../state/providers.dart';
@@ -24,26 +23,79 @@ class _DiagnosisScreenState extends ConsumerState<DiagnosisScreen> {
   int _index = 0;
   bool _submitting = false;
 
-  Future<void> _answer(List<Question> questions, int value) async {
-    setState(() => _answers[questions[_index].id] = value);
-    if (_index < questions.length - 1) {
-      await Future<void>.delayed(const Duration(milliseconds: 180));
-      if (mounted) setState(() => _index++);
-    } else {
-      await _submit(questions);
+  /// 次の質問へ切り替わるまでの短い間（連打で質問が飛ばされるのを防ぐ）
+  bool _advancing = false;
+
+  int? _firstUnanswered(List<Question> questions) {
+    for (var i = 0; i < questions.length; i++) {
+      if (!_answers.containsKey(questions[i].id)) return i;
     }
+    return null;
   }
 
+  Future<void> _answer(List<Question> questions, int value) async {
+    // 不具合の修正（2026-12-18）：切り替え中の連打を無視する。
+    // 以前は連打すると質問番号が2つ以上進み、未回答の質問が残ったり、
+    // 番号が範囲外になってエラー画面が出たりしていた。
+    if (_advancing || _submitting) return;
+    final current = _index;
+    setState(() => _answers[questions[current].id] = value);
+
+    // 次に進む質問：最後の質問でなければ次の質問、最後なら未回答の質問（なければ採点へ）
+    final next = current < questions.length - 1 ? current + 1 : _firstUnanswered(questions);
+    if (next == null) {
+      await _submit(questions);
+      return;
+    }
+    _advancing = true;
+    await Future<void>.delayed(const Duration(milliseconds: 180));
+    if (!mounted) return;
+    setState(() {
+      _index = next;
+      _advancing = false;
+    });
+  }
+
+  /// 採点に失敗したときのメッセージ（null なら失敗していない）
+  String? _submitError;
+
   Future<void> _submit(List<Question> questions) async {
-    setState(() => _submitting = true);
-    PersonalityResult result;
+    if (_submitting) return; // 最後の回答の二度押し対策
+    // 未回答の質問があれば、採点せずにその質問へ戻る
+    final missing = _firstUnanswered(questions);
+    if (missing != null) {
+      setState(() {
+        _index = missing;
+        _submitError = null;
+      });
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _submitError = null;
+    });
+
+    PersonalityResult? result;
     try {
       result = await ref.read(openJungClientProvider).calculate(_answers);
-    } on OpenJungException {
-      // API に接続できないときは、アプリ内で同じ方式で採点する。
-      result = scoreLocally(questions, _answers);
+    } catch (e) {
+      // API に接続できない・想定外の応答が返ってきたときは、アプリ内で同じ方式で採点する。
+      // （どんな種類のエラーでも、読み込み中のまま止まらないようにする）
+      debugPrint('OpenJung の採点に失敗したため、アプリ内で採点します: $e');
+      try {
+        result = scoreLocally(questions, _answers);
+      } catch (e2) {
+        debugPrint('アプリ内の採点にも失敗しました: $e2');
+      }
     }
     if (!mounted) return;
+    if (result == null) {
+      setState(() {
+        _submitting = false;
+        _submitError = '診断結果を計算できませんでした。\nもう一度お試しください。';
+      });
+      return;
+    }
     ref.read(resultProvider.notifier).save(result);
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const ResultScreen(isFirstTime: true)),
@@ -63,7 +115,9 @@ class _DiagnosisScreenState extends ConsumerState<DiagnosisScreen> {
             message: '設問を読み込めませんでした。\nインターネット接続を確認してください。\n\n$e',
             onRetry: () => ref.invalidate(questionsProvider),
           ),
-          data: (questions) => _submitting
+          data: (questions) => _submitError != null
+              ? ErrorView(message: _submitError!, onRetry: () => _submit(questions))
+              : _submitting
               ? const Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
