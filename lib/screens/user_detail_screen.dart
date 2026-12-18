@@ -93,7 +93,7 @@ class UserDetailScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              '※ PoC用の架空のユーザーです。お試しトーク（自動マッチング）は Step 1b で実装します。',
+              '※ PoC用の架空のユーザーです。お試しトークの相手は、ホームの「自動マッチング」で自動的に決まります。',
               style: textTheme.bodySmall,
             ),
           ],

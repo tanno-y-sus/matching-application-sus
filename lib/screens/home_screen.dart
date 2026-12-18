@@ -2,12 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state/providers.dart';
+import '../talk/talk_providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'about_screen.dart';
 import 'diagnosis_screen.dart';
 import 'match_list_screen.dart';
+import 'matching_wait_screen.dart';
 import 'result_screen.dart';
+import 'user_detail_screen.dart';
 
 /// SCR: ホーム
 class HomeScreen extends ConsumerWidget {
@@ -19,6 +22,8 @@ class HomeScreen extends ConsumerWidget {
     final result = ref.watch(resultProvider);
     final textTheme = Theme.of(context).textTheme;
     final nickname = profile?.nickname ?? 'ゲスト';
+    final waitingCount = ref.watch(waitingPoolProvider).length;
+    final matched = ref.watch(matchedUsersProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -81,18 +86,53 @@ class HomeScreen extends ConsumerWidget {
               ),
             const SizedBox(height: 24),
 
-            // 自動マッチング（Step 1b で実装）
+            // 自動マッチング → お試しトーク
             FilledButton.icon(
+              key: const ValueKey('auto_match_button'),
               style: FilledButton.styleFrom(padding: const EdgeInsets.all(20)),
-              onPressed: null,
+              onPressed: result == null
+                  ? null
+                  : () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const MatchingWaitScreen()),
+                      ),
               icon: const Icon(Icons.bolt),
-              label: const Text('自動マッチング（Step 1b で実装予定）'),
+              label: const Text('自動マッチング'),
             ),
             const SizedBox(height: 6),
             Center(
-              child: Text('いま待っている人：— 人（Step 1b で表示）', style: textTheme.bodySmall),
+              child: Text(
+                waitingCount == 0
+                    ? '今は誰も待っていません。あなたが最初の1人になれます'
+                    : 'いま待っている人：$waitingCount 人',
+                style: textTheme.bodySmall,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Center(
+              child: Text('相性の良い人と${_limitLabel(ref.watch(talkConfigProvider).talkDuration)}のお試しトークができます',
+                  style: textTheme.bodySmall),
             ),
             const SizedBox(height: 24),
+
+            if (matched.isNotEmpty) ...[
+              Text('マッチした人', style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              for (final m in matched)
+                Card(
+                  child: ListTile(
+                    leading: UserAvatar(nickname: m.user.nickname, type: m.user.type),
+                    title: Text(m.user.nickname),
+                    subtitle: Text('${m.user.type}・${m.relation.rank}位 ${m.relation.label}'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => UserDetailScreen(user: m.user, relation: m.relation),
+                      ),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 24),
+            ],
 
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(16)),
@@ -118,3 +158,6 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 }
+
+String _limitLabel(Duration d) =>
+    d.inSeconds % 60 == 0 ? '${d.inMinutes}分間' : '${d.inSeconds}秒間';

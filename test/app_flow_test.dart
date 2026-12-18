@@ -6,6 +6,8 @@ import 'package:matching_application/api/openjung_client.dart';
 import 'package:matching_application/main.dart';
 import 'package:matching_application/models/personality.dart';
 import 'package:matching_application/state/providers.dart';
+import 'package:matching_application/talk/talk_config.dart';
+import 'package:matching_application/talk/talk_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'openjung_test.dart' show fakeQuestions;
@@ -27,6 +29,8 @@ void main() {
         overrides: [
           openJungClientProvider.overrideWithValue(offlineClient),
           questionsProvider.overrideWith((ref) async => fakeQuestions()),
+          // 待機人数の入れ替えタイマーを止める（テスト終了時にタイマーを残さない）
+          talkConfigProvider.overrideWithValue(const TalkConfig(poolRefreshInterval: null)),
         ],
         child: const SoulmatchApp(),
       ),
