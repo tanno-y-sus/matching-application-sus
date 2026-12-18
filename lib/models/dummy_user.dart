@@ -6,6 +6,7 @@ class DummyUser {
     required this.type,
     required this.bio,
     required this.percentages,
+    this.botReplies = const [],
   });
 
   final String id;
@@ -13,6 +14,9 @@ class DummyUser {
   final String type;
   final String bio;
   final Map<String, int> percentages;
+
+  /// お試しトークでボットとして返す定型文（Step 1b）。
+  final List<String> botReplies;
 
   factory DummyUser.fromJson(Map<String, dynamic> json) => DummyUser(
         id: json['id'] as String,
@@ -23,6 +27,7 @@ class DummyUser {
           for (final e in (json['percentages'] as Map<String, dynamic>).entries)
             e.key: (e.value as num).round(),
         },
+        botReplies: List<String>.from(json['botReplies'] as List? ?? const []),
       );
 
   static List<DummyUser> listFromJson(Map<String, dynamic> json) =>
