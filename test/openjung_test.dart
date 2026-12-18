@@ -96,6 +96,28 @@ void main() {
       expect(r.isLocalFallback, isFalse);
     });
 
+    test('HTML（キャッシュやプロキシのページ）が返ってきても OpenJungException', () async {
+      final client = OpenJungClient(
+        client: MockClient((_) async => http.Response('<!DOCTYPE html><html></html>', 200)),
+      );
+      expect(() => client.calculate({1: 3}), throwsA(isA<OpenJungException>()));
+      expect(() => client.fetchQuestions(), throwsA(isA<OpenJungException>()));
+    });
+
+    test('形の違う JSON や error 付きの 200 応答でも OpenJungException', () async {
+      for (final body in [
+        {'result': {'type': null}},
+        {'error': 'rate limited', 'code': 'RATE_LIMIT'},
+        {'questions': []},
+      ]) {
+        final client = OpenJungClient(
+          client: MockClient((_) async => http.Response(jsonEncode(body), 200)),
+        );
+        await expectLater(client.calculate({1: 3}), throwsA(isA<OpenJungException>()));
+        await expectLater(client.fetchQuestions(), throwsA(isA<OpenJungException>()));
+      }
+    });
+
     test('エラー時は OpenJungException', () async {
       final client = OpenJungClient(
         client: MockClient((_) async => http.Response(
