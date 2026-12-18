@@ -1,0 +1,1891 @@
+{
+  "version": "1.2.0",
+  "updatedAt": "2026-12-18",
+  "matchingMode": {
+    "current": "rankFallback",
+    "maxRank": 5,
+    "options": {
+      "rankFallback": "1位（双対）の人を優先し、いなければ2位→3位→4位→5位の順で探す。6位以下とはマッチしない（PoC・株主意見No.2）",
+      "bestMatchOnly": "相性表で1位（双対）のタイプの人だけを候補にする（株主意見No.1）",
+      "weighted": "scoreTableの重み付けスコアで並べる（将来用）"
+    }
+  },
+  "bestMatch": {
+    "INTJ": "ESFJ",
+    "INTP": "ESFP",
+    "ENTJ": "ISFJ",
+    "ENTP": "ISFP",
+    "INFJ": "ESTJ",
+    "INFP": "ESTP",
+    "ENFJ": "ISTJ",
+    "ENFP": "ISTP",
+    "ISTJ": "ENFJ",
+    "ISFJ": "ENTJ",
+    "ESTJ": "INFJ",
+    "ESFJ": "INTJ",
+    "ISTP": "ENFP",
+    "ISFP": "ENTP",
+    "ESTP": "INFP",
+    "ESFP": "INTP"
+  },
+  "fallbackOrder": {
+    "INTJ": [
+      "ESFJ",
+      "ISFP",
+      "ENTP",
+      "INFJ",
+      "ENFJ"
+    ],
+    "INTP": [
+      "ESFP",
+      "ISFJ",
+      "ENTJ",
+      "ISTP",
+      "ESTP"
+    ],
+    "ENTJ": [
+      "ISFJ",
+      "ESFP",
+      "INTP",
+      "ENFJ",
+      "INFJ"
+    ],
+    "ENTP": [
+      "ISFP",
+      "ESFJ",
+      "INTJ",
+      "ESTP",
+      "ISTP"
+    ],
+    "INFJ": [
+      "ESTJ",
+      "ISTP",
+      "ENFP",
+      "INTJ",
+      "ENTJ"
+    ],
+    "INFP": [
+      "ESTP",
+      "ISTJ",
+      "ENFJ",
+      "ISFP",
+      "ESFP"
+    ],
+    "ENFJ": [
+      "ISTJ",
+      "ESTP",
+      "INFP",
+      "ENTJ",
+      "INTJ"
+    ],
+    "ENFP": [
+      "ISTP",
+      "ESTJ",
+      "INFJ",
+      "ESFP",
+      "ISFP"
+    ],
+    "ISTJ": [
+      "ENFJ",
+      "INFP",
+      "ESTP",
+      "ISFJ",
+      "ESFJ"
+    ],
+    "ISFJ": [
+      "ENTJ",
+      "INTP",
+      "ESFP",
+      "ISTJ",
+      "ESTJ"
+    ],
+    "ESTJ": [
+      "INFJ",
+      "ENFP",
+      "ISTP",
+      "ESFJ",
+      "ISFJ"
+    ],
+    "ESFJ": [
+      "INTJ",
+      "ENTP",
+      "ISFP",
+      "ESTJ",
+      "ISTJ"
+    ],
+    "ISTP": [
+      "ENFP",
+      "INFJ",
+      "ESTJ",
+      "INTP",
+      "ENTP"
+    ],
+    "ISFP": [
+      "ENTP",
+      "INTJ",
+      "ESFJ",
+      "INFP",
+      "ENFP"
+    ],
+    "ESTP": [
+      "INFP",
+      "ENFJ",
+      "ISTJ",
+      "ENTP",
+      "INTP"
+    ],
+    "ESFP": [
+      "INTP",
+      "ENTJ",
+      "ISFJ",
+      "ENFP",
+      "INFP"
+    ]
+  },
+  "source": {
+    "name": "pairs.pink 16タイプ相性表（ソシオニクス型の関係性ランク）",
+    "url": "https://pairs.pink/mbti",
+    "note": "記事の相性ランク(1-16位)を関係性ラベルに対応付け、独自に重み付けしたもの。リリース前に出典利用許諾・法務確認を行うこと。ISTJ/ISFJ/ESTJ/ESFJ/ESTP/ISTP/ISFP/ESFPの8行は取得時に原文照合できておらず、要目視確認。"
+  },
+  "scoring": {
+    "scale": "0-100",
+    "formula": "pairScore = round((weight(A->B) + weight(B->A)) / 2 * 100)",
+    "comment": "先生/生徒・監督/選手は非対称関係のため、双方向の重みの平均で対称スコア化する"
+  },
+  "relations": [
+    {
+      "rank": 1,
+      "key": "dual",
+      "label": "双対関係",
+      "description": "互いの弱点を補い合う表裏一体の最高の相性",
+      "weight": 1.0
+    },
+    {
+      "rank": 2,
+      "key": "activity",
+      "label": "活発関係",
+      "description": "一緒にいると気分が上がり心地よい",
+      "weight": 0.9
+    },
+    {
+      "rank": 3,
+      "key": "mirror",
+      "label": "ミラー関係",
+      "description": "内面の仕組みが似ているが表現が違う、双子のような関係",
+      "weight": 0.8
+    },
+    {
+      "rank": 4,
+      "key": "kindred",
+      "label": "そっくり関係",
+      "description": "考え方が近く、ビジネスライクに噛み合う",
+      "weight": 0.7
+    },
+    {
+      "rank": 5,
+      "key": "semi_dual",
+      "label": "準双対関係",
+      "description": "時間をかけて惹かれ合う",
+      "weight": 0.85
+    },
+    {
+      "rank": 6,
+      "key": "relaxation",
+      "label": "リラックス関係",
+      "description": "気楽で安定した関係",
+      "weight": 0.75
+    },
+    {
+      "rank": 7,
+      "key": "identity",
+      "label": "同一関係",
+      "description": "理解し合えるが助け合いにくい",
+      "weight": 0.6
+    },
+    {
+      "rank": 8,
+      "key": "quasi_identity",
+      "label": "準同一関係",
+      "description": "似ているが同じではなく波がある",
+      "weight": 0.55
+    },
+    {
+      "rank": 9,
+      "key": "benefactor_of_me",
+      "label": "先生",
+      "description": "相手が自分を助けてくれる（一方向）",
+      "weight": 0.5
+    },
+    {
+      "rank": 10,
+      "key": "beneficiary_of_me",
+      "label": "生徒",
+      "description": "自分が相手を助け優位に立つ（一方向）",
+      "weight": 0.5
+    },
+    {
+      "rank": 11,
+      "key": "ego",
+      "label": "エゴ関係",
+      "description": "近づきすぎると摩擦が起きる",
+      "weight": 0.4
+    },
+    {
+      "rank": 12,
+      "key": "comparison",
+      "label": "比較関係",
+      "description": "仲良くはなれるが深まりにくい",
+      "weight": 0.45
+    },
+    {
+      "rank": 13,
+      "key": "supervisor_of_me",
+      "label": "監督",
+      "description": "相手が主導し自分を指導する（一方向）",
+      "weight": 0.35
+    },
+    {
+      "rank": 14,
+      "key": "supervisee_of_me",
+      "label": "選手",
+      "description": "自分が主導し相手を指導する（一方向）",
+      "weight": 0.35
+    },
+    {
+      "rank": 15,
+      "key": "extinguishment",
+      "label": "消火関係",
+      "description": "第三者がいると摩擦が起きやすい",
+      "weight": 0.25
+    },
+    {
+      "rank": 16,
+      "key": "conflict",
+      "label": "衝突関係",
+      "description": "全てが正反対で誤解が生じやすい",
+      "weight": 0.15
+    }
+  ],
+  "types": [
+    "INTJ",
+    "INTP",
+    "ENTJ",
+    "ENTP",
+    "INFJ",
+    "INFP",
+    "ENFJ",
+    "ENFP",
+    "ISTJ",
+    "ISFJ",
+    "ESTJ",
+    "ESFJ",
+    "ISTP",
+    "ISFP",
+    "ESTP",
+    "ESFP"
+  ],
+  "matrix": {
+    "INTJ": {
+      "INTJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "INTP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ENTJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ENTP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "INFJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "INFP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ENFJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ENFP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ISTJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ISFJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ESTJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ESFJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ISTP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ISFP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ESTP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ESFP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      }
+    },
+    "INTP": {
+      "INTJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "INTP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ENTJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ENTP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "INFJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "INFP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ENFJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ENFP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ISTJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ISFJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ESTJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ESFJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ISTP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ISFP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ESTP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ESFP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      }
+    },
+    "ENTJ": {
+      "INTJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "INTP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ENTJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ENTP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "INFJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "INFP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ENFJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ENFP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ISTJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ISFJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ESTJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ESFJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ISTP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ISFP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ESTP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ESFP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      }
+    },
+    "ENTP": {
+      "INTJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "INTP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ENTJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ENTP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "INFJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "INFP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ENFJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ENFP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ISTJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ISFJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ESTJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ESFJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ISTP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ISFP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ESTP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ESFP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      }
+    },
+    "INFJ": {
+      "INTJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "INTP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ENTJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ENTP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "INFJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "INFP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ENFJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ENFP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ISTJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ISFJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ESTJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ESFJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ISTP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ISFP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ESTP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ESFP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      }
+    },
+    "INFP": {
+      "INTJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "INTP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ENTJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ENTP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "INFJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "INFP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ENFJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ENFP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ISTJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ISFJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ESTJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ESFJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ISTP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ISFP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ESTP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ESFP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      }
+    },
+    "ENFJ": {
+      "INTJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "INTP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ENTJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ENTP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "INFJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "INFP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ENFJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ENFP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ISTJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ISFJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ESTJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ESFJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ISTP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ISFP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ESTP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ESFP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      }
+    },
+    "ENFP": {
+      "INTJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "INTP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ENTJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ENTP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "INFJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "INFP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ENFJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ENFP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ISTJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ISFJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ESTJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ESFJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ISTP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ISFP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ESTP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ESFP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      }
+    },
+    "ISTJ": {
+      "INTJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "INTP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ENTJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ENTP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "INFJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "INFP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ENFJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ENFP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ISTJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ISFJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ESTJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ESFJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ISTP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ISFP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ESTP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ESFP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      }
+    },
+    "ISFJ": {
+      "INTJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "INTP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ENTJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ENTP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "INFJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "INFP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ENFJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ENFP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ISTJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ISFJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ESTJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ESFJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ISTP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ISFP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ESTP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ESFP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      }
+    },
+    "ESTJ": {
+      "INTJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "INTP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ENTJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ENTP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "INFJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "INFP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ENFJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ENFP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ISTJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ISFJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ESTJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ESFJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ISTP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ISFP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ESTP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ESFP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      }
+    },
+    "ESFJ": {
+      "INTJ": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "INTP": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ENTJ": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ENTP": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "INFJ": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "INFP": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ENFJ": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ENFP": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ISTJ": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ISFJ": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ESTJ": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ESFJ": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ISTP": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ISFP": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ESTP": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ESFP": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      }
+    },
+    "ISTP": {
+      "INTJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "INTP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ENTJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ENTP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "INFJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "INFP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ENFJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ENFP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ISTJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ISFJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ESTJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ESFJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ISTP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ISFP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ESTP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ESFP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      }
+    },
+    "ISFP": {
+      "INTJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "INTP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ENTJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "ENTP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "INFJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "INFP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ENFJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "ENFP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ISTJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ISFJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ESTJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ESFJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ISTP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ISFP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ESTP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ESFP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      }
+    },
+    "ESTP": {
+      "INTJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "INTP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ENTJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ENTP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "INFJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "INFP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ENFJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ENFP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "ISTJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ISFJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ESTJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ESFJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ISTP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ISFP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ESTP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      },
+      "ESFP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      }
+    },
+    "ESFP": {
+      "INTJ": {
+        "rank": 16,
+        "relation": "conflict",
+        "score": 15
+      },
+      "INTP": {
+        "rank": 1,
+        "relation": "dual",
+        "score": 100
+      },
+      "ENTJ": {
+        "rank": 2,
+        "relation": "activity",
+        "score": 90
+      },
+      "ENTP": {
+        "rank": 11,
+        "relation": "ego",
+        "score": 40
+      },
+      "INFJ": {
+        "rank": 14,
+        "relation": "supervisee_of_me",
+        "score": 35
+      },
+      "INFP": {
+        "rank": 5,
+        "relation": "semi_dual",
+        "score": 85
+      },
+      "ENFJ": {
+        "rank": 10,
+        "relation": "beneficiary_of_me",
+        "score": 50
+      },
+      "ENFP": {
+        "rank": 4,
+        "relation": "kindred",
+        "score": 70
+      },
+      "ISTJ": {
+        "rank": 13,
+        "relation": "supervisor_of_me",
+        "score": 35
+      },
+      "ISFJ": {
+        "rank": 3,
+        "relation": "mirror",
+        "score": 80
+      },
+      "ESTJ": {
+        "rank": 9,
+        "relation": "benefactor_of_me",
+        "score": 50
+      },
+      "ESFJ": {
+        "rank": 8,
+        "relation": "quasi_identity",
+        "score": 55
+      },
+      "ISTP": {
+        "rank": 6,
+        "relation": "relaxation",
+        "score": 75
+      },
+      "ISFP": {
+        "rank": 15,
+        "relation": "extinguishment",
+        "score": 25
+      },
+      "ESTP": {
+        "rank": 12,
+        "relation": "comparison",
+        "score": 45
+      },
+      "ESFP": {
+        "rank": 7,
+        "relation": "identity",
+        "score": 60
+      }
+    }
+  },
+  "scoreTable": {
+    "INTJ": {
+      "INTJ": 60,
+      "INTP": 55,
+      "ENTJ": 25,
+      "ENTP": 80,
+      "INFJ": 70,
+      "INFP": 50,
+      "ENFJ": 85,
+      "ENFP": 35,
+      "ISTJ": 45,
+      "ISFJ": 40,
+      "ESTJ": 75,
+      "ESFJ": 100,
+      "ISTP": 50,
+      "ISFP": 90,
+      "ESTP": 35,
+      "ESFP": 15
+    },
+    "INTP": {
+      "INTJ": 55,
+      "INTP": 60,
+      "ENTJ": 80,
+      "ENTP": 25,
+      "INFJ": 50,
+      "INFP": 45,
+      "ENFJ": 35,
+      "ENFP": 75,
+      "ISTJ": 50,
+      "ISFJ": 90,
+      "ESTJ": 35,
+      "ESFJ": 15,
+      "ISTP": 70,
+      "ISFP": 40,
+      "ESTP": 85,
+      "ESFP": 100
+    },
+    "ENTJ": {
+      "INTJ": 25,
+      "INTP": 80,
+      "ENTJ": 60,
+      "ENTP": 55,
+      "INFJ": 85,
+      "INFP": 35,
+      "ENFJ": 70,
+      "ENFP": 50,
+      "ISTJ": 75,
+      "ISFJ": 100,
+      "ESTJ": 45,
+      "ESFJ": 40,
+      "ISTP": 35,
+      "ISFP": 15,
+      "ESTP": 50,
+      "ESFP": 90
+    },
+    "ENTP": {
+      "INTJ": 80,
+      "INTP": 25,
+      "ENTJ": 55,
+      "ENTP": 60,
+      "INFJ": 35,
+      "INFP": 75,
+      "ENFJ": 50,
+      "ENFP": 45,
+      "ISTJ": 35,
+      "ISFJ": 15,
+      "ESTJ": 50,
+      "ESFJ": 90,
+      "ISTP": 85,
+      "ISFP": 100,
+      "ESTP": 70,
+      "ESFP": 40
+    },
+    "INFJ": {
+      "INTJ": 70,
+      "INTP": 50,
+      "ENTJ": 85,
+      "ENTP": 35,
+      "INFJ": 60,
+      "INFP": 55,
+      "ENFJ": 25,
+      "ENFP": 80,
+      "ISTJ": 40,
+      "ISFJ": 45,
+      "ESTJ": 100,
+      "ESFJ": 75,
+      "ISTP": 90,
+      "ISFP": 50,
+      "ESTP": 15,
+      "ESFP": 35
+    },
+    "INFP": {
+      "INTJ": 50,
+      "INTP": 45,
+      "ENTJ": 35,
+      "ENTP": 75,
+      "INFJ": 55,
+      "INFP": 60,
+      "ENFJ": 80,
+      "ENFP": 25,
+      "ISTJ": 90,
+      "ISFJ": 50,
+      "ESTJ": 15,
+      "ESFJ": 35,
+      "ISTP": 40,
+      "ISFP": 70,
+      "ESTP": 100,
+      "ESFP": 85
+    },
+    "ENFJ": {
+      "INTJ": 85,
+      "INTP": 35,
+      "ENTJ": 70,
+      "ENTP": 50,
+      "INFJ": 25,
+      "INFP": 80,
+      "ENFJ": 60,
+      "ENFP": 55,
+      "ISTJ": 100,
+      "ISFJ": 75,
+      "ESTJ": 40,
+      "ESFJ": 45,
+      "ISTP": 15,
+      "ISFP": 35,
+      "ESTP": 90,
+      "ESFP": 50
+    },
+    "ENFP": {
+      "INTJ": 35,
+      "INTP": 75,
+      "ENTJ": 50,
+      "ENTP": 45,
+      "INFJ": 80,
+      "INFP": 25,
+      "ENFJ": 55,
+      "ENFP": 60,
+      "ISTJ": 15,
+      "ISFJ": 35,
+      "ESTJ": 90,
+      "ESFJ": 50,
+      "ISTP": 100,
+      "ISFP": 85,
+      "ESTP": 40,
+      "ESFP": 70
+    },
+    "ISTJ": {
+      "INTJ": 45,
+      "INTP": 50,
+      "ENTJ": 75,
+      "ENTP": 35,
+      "INFJ": 40,
+      "INFP": 90,
+      "ENFJ": 100,
+      "ENFP": 15,
+      "ISTJ": 60,
+      "ISFJ": 70,
+      "ESTJ": 25,
+      "ESFJ": 85,
+      "ISTP": 55,
+      "ISFP": 50,
+      "ESTP": 80,
+      "ESFP": 35
+    },
+    "ISFJ": {
+      "INTJ": 40,
+      "INTP": 90,
+      "ENTJ": 100,
+      "ENTP": 15,
+      "INFJ": 45,
+      "INFP": 50,
+      "ENFJ": 75,
+      "ENFP": 35,
+      "ISTJ": 70,
+      "ISFJ": 60,
+      "ESTJ": 85,
+      "ESFJ": 25,
+      "ISTP": 50,
+      "ISFP": 55,
+      "ESTP": 35,
+      "ESFP": 80
+    },
+    "ESTJ": {
+      "INTJ": 75,
+      "INTP": 35,
+      "ENTJ": 45,
+      "ENTP": 50,
+      "INFJ": 100,
+      "INFP": 15,
+      "ENFJ": 40,
+      "ENFP": 90,
+      "ISTJ": 25,
+      "ISFJ": 85,
+      "ESTJ": 60,
+      "ESFJ": 70,
+      "ISTP": 80,
+      "ISFP": 35,
+      "ESTP": 55,
+      "ESFP": 50
+    },
+    "ESFJ": {
+      "INTJ": 100,
+      "INTP": 15,
+      "ENTJ": 40,
+      "ENTP": 90,
+      "INFJ": 75,
+      "INFP": 35,
+      "ENFJ": 45,
+      "ENFP": 50,
+      "ISTJ": 85,
+      "ISFJ": 25,
+      "ESTJ": 70,
+      "ESFJ": 60,
+      "ISTP": 35,
+      "ISFP": 80,
+      "ESTP": 50,
+      "ESFP": 55
+    },
+    "ISTP": {
+      "INTJ": 50,
+      "INTP": 70,
+      "ENTJ": 35,
+      "ENTP": 85,
+      "INFJ": 90,
+      "INFP": 40,
+      "ENFJ": 15,
+      "ENFP": 100,
+      "ISTJ": 55,
+      "ISFJ": 50,
+      "ESTJ": 80,
+      "ESFJ": 35,
+      "ISTP": 60,
+      "ISFP": 45,
+      "ESTP": 25,
+      "ESFP": 75
+    },
+    "ISFP": {
+      "INTJ": 90,
+      "INTP": 40,
+      "ENTJ": 15,
+      "ENTP": 100,
+      "INFJ": 50,
+      "INFP": 70,
+      "ENFJ": 35,
+      "ENFP": 85,
+      "ISTJ": 50,
+      "ISFJ": 55,
+      "ESTJ": 35,
+      "ESFJ": 80,
+      "ISTP": 45,
+      "ISFP": 60,
+      "ESTP": 75,
+      "ESFP": 25
+    },
+    "ESTP": {
+      "INTJ": 35,
+      "INTP": 85,
+      "ENTJ": 50,
+      "ENTP": 70,
+      "INFJ": 15,
+      "INFP": 100,
+      "ENFJ": 90,
+      "ENFP": 40,
+      "ISTJ": 80,
+      "ISFJ": 35,
+      "ESTJ": 55,
+      "ESFJ": 50,
+      "ISTP": 25,
+      "ISFP": 75,
+      "ESTP": 60,
+      "ESFP": 45
+    },
+    "ESFP": {
+      "INTJ": 15,
+      "INTP": 100,
+      "ENTJ": 90,
+      "ENTP": 40,
+      "INFJ": 35,
+      "INFP": 85,
+      "ENFJ": 50,
+      "ENFP": 70,
+      "ISTJ": 35,
+      "ISFJ": 80,
+      "ESTJ": 50,
+      "ESFJ": 55,
+      "ISTP": 75,
+      "ISFP": 25,
+      "ESTP": 45,
+      "ESFP": 60
+    }
+  }
+}
